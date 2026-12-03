@@ -418,4 +418,142 @@
       height: 8px;
       background: #e5e9ed;
       overflow: hidden;
-      border-radius: 99px
+      border-radius: 99px;
+    }
+
+    .site-footer {
+      padding: 28px 4%;
+      background: var(--navy);
+      color: rgba(255, 255, 255, .8);
+      text-align: center;
+      font-size: .9rem;
+    }
+
+    .hero-card h2 {
+      margin-top: 10px;
+      font-size: 1.45rem;
+    }
+
+    a:focus-visible {
+      outline: 3px solid #78e2ad;
+      outline-offset: 4px;
+    }
+
+    @media (max-width: 800px) {
+      .hero-inner {
+        min-height: auto;
+        grid-template-columns: 1fr;
+        gap: 38px;
+        padding: 72px 0;
+      }
+
+      .hero h1 {
+        letter-spacing: -2px;
+      }
+
+      .choice-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav" aria-label="Main navigation">
+      <a class="brand" href="#" aria-label="The Serve Act home">
+        <span class="brand-mark" aria-hidden="true">S</span>
+        <span>The Serve Act</span>
+      </a>
+      <div class="nav-right">
+        <a class="nav-link" href="#choices">The choices</a>
+        <a class="nav-link" href="#about">About</a>
+      </div>
+    </nav>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="hero-inner">
+        <div>
+          <span class="eyebrow">Your food. Your money. Your choice.</span>
+          <h1>Fast food,<br /><span>your way.</span></h1>
+          <p class="hero-description">
+            What if you could choose how you’re served? The Serve Act explores
+            a simple idea: give diners options and let them decide what works
+            for them.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-green" href="#choices">Explore the choices</a>
+            <a class="btn btn-outline" href="#about">About the idea</a>
+          </div>
+        </div>
+        <div class="hero-cards" aria-label="The two service options">
+          <article class="hero-card">
+            <span class="hero-card-icon" aria-hidden="true">🥡</span>
+            <h2>Save with self-service</h2>
+            <p>Pick up your order and keep more control over what you pay.</p>
+          </article>
+          <article class="hero-card">
+            <span class="hero-card-icon" aria-hidden="true">🍽️</span>
+            <h2>Choose table service</h2>
+            <p>Enjoy a more hands-on dining experience when you want it.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section choice-section" id="choices">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Two ways to dine</span>
+          <h2>One menu. Your choice.</h2>
+          <p>
+            People value different things. A flexible dining experience
+            respects that there isn’t one right answer for everyone.
+          </p>
+        </div>
+        <div class="choice-grid">
+          <article class="choice-card">
+            <div class="choice-icon" aria-hidden="true">⚡</div>
+            <h3>Self-service</h3>
+            <p>
+              For diners who want to grab their meal quickly, serve themselves,
+              and potentially pay less.
+            </p>
+          </article>
+          <article class="choice-card">
+            <div class="choice-icon" aria-hidden="true">✨</div>
+            <h3>Table service</h3>
+            <p>
+              For diners who prefer a more traditional experience with their
+              meal brought to the table.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="container section-head">
+        <span class="eyebrow">The idea</span>
+        <h2>More options. Better fit.</h2>
+        <p>
+          The Serve Act is about making room for choice in fast-food dining.
+          The right service, and the right price, should be up to you.
+        </p>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <p>The Serve Act &mdash; Your food. Your money. Your choice.</p>
+  </footer>
+</body>
+</html>
