@@ -1,0 +1,21 @@
+{
+  "survey_type": "self-service",
+  "language": "en",
+
+  "answers": {
+    "s1_q1": "yes",
+    "s1_q2": "yes",
+    "s1_q3": "yes",
+    "s1_q4": [
+      "lower-prices",
+      "faster"
+    ],
+    "s1_q5": "10",
+    "s1_q6": "yes"
+  },
+
+  "restaurant_name": null,
+
+  "comments":
+    "I would use this if it saved money."
+}
