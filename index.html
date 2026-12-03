@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>The Serve Act | Your Food. Your Money. Your Choice.</title>
+
+  <meta
+    name="description"
+    content="The Serve Act asks diners how they want to be served. Would you serve yourself to save or pay a little more for an upgraded fast-food dining experience?"
+  />
+
+  <meta name="theme-color" content="#071b33" />
+
+  <style>
+    :root {
+      --navy: #071b33;
+      --navy-2: #0d294a;
+      --blue: #164f8c;
+      --red: #e4473b;
+      --green: #168a57;
+      --green-dark: #0d6d43;
+      --cream: #fff9ee;
+      --white: #ffffff;
+      --text: #132238;
+      --muted: #637083;
+      --border: #dce3e9;
+      --light: #f5f7f9;
+      --shadow: 0 18px 45px rgba(7, 27, 51, 0.12);
+      --radius: 22px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family:
+        Inter,
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        Roboto,
+        Helvetica,
+        Arial,
+        sans-serif;
+      color: var(--text);
+      background: #fff;
+      line-height: 1.6;
+    }
+
+    button,
+    input,
+    textarea {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    /* ---------- HEADER ---------- */
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(7, 27, 51, 0.97);
+      backdrop-filter: blur(14px);
+      color: #fff;
+      border-bottom: 1px solid rgba(255,255,255,.09);
+    }
+
+    .nav {
+      width: min(1180px, 92%);
+      margin: auto;
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-weight: 900;
+      letter-spacing: -0.5px;
+      font-size: 1.15rem;
+    }
+
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      display: grid;
+      place-items: center;
+      border-radius: 11px;
+      background: var(--red);
+      font-size: 1.15rem;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .nav-link {
+      text-decoration: none;
+      opacity: .85;
+      font-size: .93rem;
+    }
+
+    .language-switch {
+      display: flex;
+      background: rgba(255,255,255,.09);
+      border-radius: 999px;
+      padding: 4px;
+    }
+
+    .language-switch button {
+      border: 0;
+      color: white;
+      background: transparent;
+      border-radius: 999px;
+      padding: 8px 15px;
+      font-weight: 700;
+    }
+
+    .language-switch button.active {
+      color: var(--navy);
+      background: white;
+    }
+
+    /* ---------- HERO ---------- */
+
+    .hero {
+      background:
+        radial-gradient(circle at 85% 20%, rgba(22,138,87,.28), transparent 27%),
+        radial-gradient(circle at 12% 85%, rgba(228,71,59,.23), transparent 25%),
+        linear-gradient(135deg, #071b33 0%, #0b2c52 100%);
+      color: white;
+      overflow: hidden;
+    }
+
+    .hero-inner {
+      width: min(1180px, 92%);
+      min-height: 690px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: 1.06fr .94fr;
+      gap: 60px;
+      align-items: center;
+      padding: 80px 0;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-size: .77rem;
+      font-weight: 900;
+      color: #78e2ad;
+      margin-bottom: 17px;
+    }
+
+    .hero h1 {
+      font-size: clamp(3rem, 7vw, 5.8rem);
+      line-height: .96;
+      letter-spacing: -4px;
+      max-width: 760px;
+    }
+
+    .hero h1 span {
+      color: #77dba8;
+    }
+
+    .hero-description {
+      max-width: 690px;
+      font-size: clamp(1.05rem, 2vw, 1.24rem);
+      margin-top: 25px;
+      opacity: .84;
+    }
+
+    .hero-question {
+      font-size: 1.25rem;
+      font-weight: 800;
+      margin-top: 25px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 30px;
+    }
+
+    .btn {
+      border: 0;
+      border-radius: 999px;
+      padding: 14px 22px;
+      font-weight: 850;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: .2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-green {
+      background: var(--green);
+      color: white;
+    }
+
+    .btn-green:hover {
+      background: var(--green-dark);
+    }
+
+    .btn-red {
+      background: var(--red);
+      color: white;
+    }
+
+    .btn-outline {
+      border: 1px solid rgba(255,255,255,.35);
+      background: transparent;
+      color: white;
+    }
+
+    .hero-cards {
+      display: grid;
+      gap: 18px;
+    }
+
+    .hero-card {
+      padding: 28px;
+      background: rgba(255,255,255,.10);
+      border: 1px solid rgba(255,255,255,.16);
+      border-radius: var(--radius);
+      backdrop-filter: blur(20px);
+      box-shadow: 0 20px 50px rgba(0,0,0,.12);
+    }
+
+    .hero-card-icon {
+      font-size: 2.5rem;
+    }
+
+    .hero-card h3 {
+      margin-top: 10px;
+      font-size: 1.45rem;
+    }
+
+    .hero-card p {
+      opacity: .78;
+      margin-top: 6px;
+    }
+
+    /* ---------- COMMON ---------- */
+
+    .section {
+      padding: 95px 0;
+    }
+
+    .container {
+      width: min(1120px, 92%);
+      margin: auto;
+    }
+
+    .section-head {
+      text-align: center;
+      max-width: 760px;
+      margin: 0 auto 50px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(2.1rem, 4vw, 3.5rem);
+      line-height: 1.08;
+      letter-spacing: -2px;
+    }
+
+    .section-head p {
+      margin: 16px auto 0;
+      color: var(--muted);
+      font-size: 1.08rem;
+    }
+
+    .option-label {
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--red);
+      font-size: .8rem;
+      font-weight: 900;
+      margin-bottom: 9px;
+    }
+
+    /* ---------- CHOICE ---------- */
+
+    .choice-section {
+      background: var(--cream);
+    }
+
+    .choice-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    .choice-card {
+      background: white;
+      border-radius: var(--radius);
+      padding: 38px;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(7,27,51,.06);
+    }
+
+    .choice-icon {
+      font-size: 3.1rem;
+      margin-bottom: 18px;
+    }
+
+    .choice-card h3 {
+      font-size: 2rem;
+      letter-spacing: -1px;
+    }
+
+    .choice-card p {
+      color: var(--muted);
+      margin: 12px 0 22px;
+    }
+
+    .feature-list {
+      list-style: none;
+      margin: 20px 0 30px;
+    }
+
+    .feature-list li {
+      padding: 9px 0;
+      font-weight: 650;
+    }
+
+    .feature-list li::before {
+      content: "✓";
+      color: var(--green);
+      font-weight: 900;
+      margin-right: 8px;
+    }
+
+    /* ---------- SURVEYS ---------- */
+
+    .survey-section {
+      background: var(--light);
+    }
+
+    .survey-section.alt {
+      background: white;
+    }
+
+    .survey-shell {
+      max-width: 850px;
+      margin: auto;
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: clamp(25px, 5vw, 50px);
+      box-shadow: var(--shadow);
+    }
+
+    .survey-section.alt .survey-shell {
+      background: var(--cream);
+    }
+
+    .survey-title {
+      margin-bottom: 12px;
+    }
+
+    .survey-title h2 {
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      letter-spacing: -1.5px;
+      line-height: 1.08;
+    }
+
+    .survey-title p {
+      color: var(--muted);
+      margin-top: 9px;
+    }
+
+    .progress-wrap {
+      margin: 30px 0 40px;
+    }
+
+    .progress-info {
+      display: flex;
+      justify-content: space-between;
+      font-size: .85rem;
+      font-weight: 750;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .progress {
+      height: 8px;
+      background: #e5e9ed;
+      overflow: hidden;
+      border-radius: 99px
